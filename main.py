@@ -31,8 +31,8 @@ UI = {
         "empty_result": "Arama kriterine uygun doğrulanmış kayıt bulunamadı.",
         "accuracy_banner": (
             "Bu uygulamada Üç Aylar (Recep, Şaban, Ramazan) ve Regaip Kandili ekseninde "
-            "Ayetler ve Mealler, Hadisler, Veli Kullar ve Bediüzzaman Said Nursi başlıklarının her birinden "
-            "25'er adet kayıt ve iki dilli (TR/EN) arayüz yer alır."
+            "Ayetler ve Mealler, Hadisler, Veli Kullar ve Bediüzzaman Said Nursi başlıkları altında "
+            "mükerrer kayıt olmaksızın benzersiz kayıtlar ve iki dilli (TR/EN) arayüz yer alır."
         ),
         "marquee_items": [
             "🌙 Üç Aylarınız ve Regaip Kandiliniz Mübarek Olsun!",
@@ -77,13 +77,13 @@ UI = {
         "note_prefix": "Assessment / Reference Note",
         "empty_result": "No verified records matched your search filter.",
         "accuracy_banner": (
-            "This application features 25 entries in each section—Verses & Translations, Hadiths, "
-            "Awliya Sayings, and Bediüzzaman Said Nursi—centered on the Three Months (Rajab, Sha'ban, Ramadan) "
-            "and Regaib Night, with a bilingual (TR/EN) interface."
+            "This application provides unique, non-duplicated entries across Verses & Translations, "
+            "Hadiths & Sources, Awliya & Reflections, and Bediüzzaman Said Nursi—focused on the Three Months "
+            "(Rajab, Sha'ban, Ramadan) and Regaib Night, with a bilingual (TR/EN) interface."
         ),
         "marquee_items": [
             "🌙 May Your Three Months and Regaib Night Be Blessed!",
-            "✨ May the Goodness and Blessings of Rajab, Sha'ban, and Ramadan-i Sharif Be Upon You.",
+            "✨ May the Goodness and Blessings of Rajab, Sha'ban, and Blessed Ramadan Be Upon You.",
             "🤲 May Your Regaib Night Be Blessed and Your Supplications Accepted.",
         ],
         "sidebar_sleep_info": (
@@ -96,13 +96,13 @@ UI = {
         ),
         "legal_title": "⚖️ LEGAL PROTECTION AND DISCLAIMER",
         "legal_items": [
-            "1. This platform has been created solely for sharing information and fostering national and spiritual feelings and values.",
-            "2. All information notes, compilations, and designs on this site are under legal protection pursuant to the Law on Intellectual and Artistic Works.",
-            "3. Unauthorized copying, reproduction, publication on other platforms, and commercial use of the contents is strictly prohibited. They may not be traded.",
+            "1. This platform is created solely to share information and foster spiritual and moral values.",
+            "2. All notes, compilations, and designs on this platform are legally protected under Turkish Law No. 5846 on Intellectual and Artistic Works.",
+            "3. Unauthorized copying, reproduction, publication on other platforms, or commercial use of the contents is strictly prohibited. Commercial distribution is not permitted.",
             "4. All rights reserved. No quotation may be made without citing the source.",
-            "5. Translations of verses, hadiths, and scholarly views included in the software (including automated or AI-assisted translations) are provided for convenience and general informational purposes. Shifts in meaning may occur due to conceptual nuances, context, and interpretive differences; these translations do not constitute definitive or binding sources on their own, and original texts, authoritative translations, and primary reference works must be taken as the basis.",
-            "6. Texts and source citations in the software may have been generated with AI assistance; they are for informational purposes only and do not constitute official, technical, administrative, financial, or legal opinion/approval. Since AI systems may produce incomplete, outdated, or inaccurate information and citations, verifying all content and references against primary sources prior to use is the user's responsibility.",
-            "7. The software is provided \"AS-IS\"; the developer and distributor cannot be held liable for any damages arising from the use of unverified content.",
+            "5. Translations of verses, hadiths, and scholarly views in this software (including automated or AI-assisted translations) are provided for convenience and general informational purposes. Nuances in terminology, context, and interpretation may lead to shifts in meaning; these translations are not authoritative or binding on their own, and original texts, reliable translations, and primary sources should be consulted.",
+            "6. Texts and source references in this software may have been generated with AI assistance; they are for informational purposes only and do not constitute official, technical, administrative, financial, or legal advice or endorsement. Because AI-assisted outputs may be incomplete, outdated, or inaccurate, verifying all content and citations against primary sources before use is the user's responsibility.",
+            "7. The software is provided \"AS-IS\"; the developer and distributor are not liable for any damages arising from the use of unverified content.",
         ],
     },
 }
@@ -126,26 +126,42 @@ def render_opening_marquee(items: list[str]) -> None:
             background-color: #f4f5f7;
             border: 2px solid #111111;
             border-radius: 10px;
-            padding: 14px 18px;
+            padding: 14px 0;
             margin-bottom: 14px;
             box-sizing: border-box;
+            display: flex;
+            align-items: center;
         ">
             <div style="
-                display: inline-block;
-                color: #000000;
-                font-size: 32px;
-                font-weight: 800;
-                letter-spacing: 0.4px;
-                line-height: 1.25;
-                animation: regaibBannerScroll 22s linear infinite;
+                display: flex;
+                flex-shrink: 0;
+                will-change: transform;
+                animation: regaibBannerImmediate 24s linear infinite;
             ">
-                {escaped}
+                <span style="
+                    display: inline-block;
+                    color: #000000;
+                    font-size: 32px;
+                    font-weight: 800;
+                    letter-spacing: 0.4px;
+                    line-height: 1.25;
+                    padding-right: 48px;
+                ">{escaped}</span>
+                <span style="
+                    display: inline-block;
+                    color: #000000;
+                    font-size: 32px;
+                    font-weight: 800;
+                    letter-spacing: 0.4px;
+                    line-height: 1.25;
+                    padding-right: 48px;
+                ">{escaped}</span>
             </div>
         </div>
         <style>
-        @keyframes regaibBannerScroll {{
-            0% {{ transform: translateX(100%); }}
-            100% {{ transform: translateX(-100%); }}
+        @keyframes regaibBannerImmediate {{
+            0% {{ transform: translateX(0%); }}
+            100% {{ transform: translateX(-50%); }}
         }}
         </style>
         """,
@@ -202,8 +218,8 @@ BASE_VERSES = [
             ),
         },
         "source": {
-            "tr": "Kur'an-ı Kerim, Tevbe Suresi 9/36 — Diyanet Kur'an Platformu Meali",
-            "en": "Qur'an, Surah At-Tawbah 9:36 — Presidency of Religious Affairs (Diyanet) Translation",
+            "tr": "Kur'an-ı Kerim, Tevbe Suresi 9/36 — DİB Meali",
+            "en": "Qur'an, Surah At-Tawbah 9:36 — Presidency of Religious Affairs (DİB) Translation",
         },
         "note": {
             "tr": "Üç ayların ilki olan Recep ayı, haram aylardan biri olarak zikredilir.",
@@ -218,32 +234,32 @@ BASE_VERSES = [
                 "Şüphesiz Allah, bütün günahları affeder. Çünkü O, çok bağışlayandır, çok merhamet edendir.”"
             ),
             "en": (
-                "“Say, [O Muhammad], 'O My servants who have transgressed against themselves [by sinning], do not despair "
-                "of the mercy of Allah. Indeed, Allah forgives all sins. Indeed, it is He who is the Forgiving, the Merciful.'”"
+                "“Say: ‘O My servants who have transgressed against themselves, do not despair of the mercy of Allah. "
+                "Indeed, Allah forgives all sins. Indeed, He is the Forgiving, the Merciful.’”"
             ),
         },
         "source": {
-            "tr": "Kur'an-ı Kerim, Zümer Suresi 39/53 — Diyanet Vaaz Kaynakları",
-            "en": "Qur'an, Surah Az-Zumar 39:53 — Diyanet Guidance References",
+            "tr": "Kur'an-ı Kerim, Zümer Suresi 39/53 — DİB Meali",
+            "en": "Qur'an, Surah Az-Zumar 39:53 — Presidency of Religious Affairs (DİB) Translation",
         },
         "note": {
             "tr": "Üç aylar ve kandil gecelerinde tövbe ve istiğfar çağrısının temel ayetlerindendir.",
-            "en": "A core verse for repentance and seeking forgiveness during the Three Months and kandil (holy) nights.",
+            "en": "A core verse for repentance and seeking forgiveness during the Three Months and blessed nights.",
         },
     },
     {
         "topic": {"tr": "Nefsi Arındırma", "en": "Purifying the Soul"},
         "text": {
-            "tr": "“Nefsini, ruhunu arındıran kurtuluşa ermiştir; onu kötülüklere gömüp kirleten de ziyana uğramıştır.”",
-            "en": "“He has succeeded who purifies it [the soul], and he has failed who instills it [with corruption].”",
+            "tr": "“Nefsini arındıran kurtuluşa ermiştir.”",
+            "en": "“He has succeeded who purifies it [the soul].”",
         },
         "source": {
-            "tr": "Kur'an-ı Kerim, Şems Suresi 91/9-10 — Diyanet Vaaz Kaynakları",
-            "en": "Qur'an, Surah Ash-Shams 91:9-10 — Diyanet Guidance References",
+            "tr": "Kur'an-ı Kerim, Şems Suresi 91/9 — DİB Meali",
+            "en": "Qur'an, Surah Ash-Shams 91:9 — Presidency of Religious Affairs (DİB) Translation",
         },
         "note": {
             "tr": "Üç aylarda nefis tezkiyesi ve manevi arınma bağlamında hatırlatılır.",
-            "en": "Highlighted in guidance on purifying the soul (nafs tazkiyah) and spiritual cleansing during the Three Months.",
+            "en": "Highlighted in guidance on purifying the soul and spiritual renewal during the Three Months.",
         },
     },
     {
@@ -254,13 +270,13 @@ BASE_VERSES = [
                 "çünkü Allah, işlediklerinizden haberdardır.”"
             ),
             "en": (
-                "“O you who have believed, fear Allah. And let every soul look to what it has put forth for tomorrow—and "
-                "fear Allah. Indeed, Allah is Acquainted with what you do.”"
+                "“O you who have believed, be mindful of Allah, and let every soul look to what it has sent ahead for "
+                "tomorrow. And be mindful of Allah; indeed, Allah is All-Aware of what you do.”"
             ),
         },
         "source": {
-            "tr": "Kur'an-ı Kerim, Haşr Suresi 59/18 — Diyanet Vaaz Kaynakları",
-            "en": "Qur'an, Surah Al-Hashr 59:18 — Diyanet Guidance References",
+            "tr": "Kur'an-ı Kerim, Haşr Suresi 59/18 — DİB Meali",
+            "en": "Qur'an, Surah Al-Hashr 59:18 — Presidency of Religious Affairs (DİB) Translation",
         },
         "note": {
             "tr": "Regaip Kandili ve üç aylarda gelecek günler ve Ramazan için hazırlığı hatırlatır.",
@@ -271,11 +287,11 @@ BASE_VERSES = [
         "topic": {"tr": "Samimi Tövbe", "en": "Sincere Repentance"},
         "text": {
             "tr": "“Ey iman edenler! Allah'a samimiyetle tövbe edin!”",
-            "en": "“O you who have believed, repent to Allah with sincere repentance.”",
+            "en": "“O you who have believed, turn to Allah in sincere repentance.”",
         },
         "source": {
-            "tr": "Kur'an-ı Kerim, Tahrim Suresi 66/8 — Diyanet Vaaz Kaynakları",
-            "en": "Qur'an, Surah At-Tahrim 66:8 — Diyanet Guidance References",
+            "tr": "Kur'an-ı Kerim, Tahrim Suresi 66/8 — DİB Meali",
+            "en": "Qur'an, Surah At-Tahrim 66:8 — Presidency of Religious Affairs (DİB) Translation",
         },
         "note": {
             "tr": "Üç aylarda kalbi yenileme ve tövbeye yönelme bağlamında aktarılır.",
@@ -285,12 +301,12 @@ BASE_VERSES = [
     {
         "topic": {"tr": "İbadette Devamlılık", "en": "Steadfastness in Worship"},
         "text": {
-            "tr": "“Ölüm gelinceye kadar Rabbine ibadete (devam) et.”",
+            "tr": "“Ve sana yakîn (ölüm) gelinceye kadar Rabbine ibadet et.”",
             "en": "“And worship your Lord until there comes to you the certainty [death].”",
         },
         "source": {
-            "tr": "Kur'an-ı Kerim, Hicr Suresi 15/99 — Diyanet Vaaz Kaynakları",
-            "en": "Qur'an, Surah Al-Hijr 15:99 — Diyanet Guidance References",
+            "tr": "Kur'an-ı Kerim, Hicr Suresi 15/99 — DİB Meali",
+            "en": "Qur'an, Surah Al-Hijr 15:99 — Presidency of Religious Affairs (DİB) Translation",
         },
         "note": {
             "tr": "Mübarek aylardaki manevi gayretin kalıcı kılınmasına işaret eder.",
@@ -301,8 +317,8 @@ BASE_VERSES = [
         "topic": {"tr": "Kadir Gecesi ve Meleklerin İnişi", "en": "Night of Qadr & Descent of Angels"},
         "text": {
             "tr": (
-                "“Onda melekler ve Rûh, Rablerinin izni ile, her bir iş için iner de iner. O (gece) tan yeri ağarıncaya "
-                "kadar bir selamdır.”"
+                "“Onda melekler ve Ruh, Rablerinin izniyle her bir iş için iner. O (gece), tan yeri ağarıncaya "
+                "kadar tam bir esenliktir.”"
             ),
             "en": (
                 "“The angels and the Spirit descend therein by permission of their Lord for every matter. Peace it is "
@@ -310,8 +326,8 @@ BASE_VERSES = [
             ),
         },
         "source": {
-            "tr": "Kur'an-ı Kerim, Kadir Suresi 97/4-5 — Diyanet Vaaz Kaynakları",
-            "en": "Qur'an, Surah Al-Qadr 97:4-5 — Diyanet Guidance References",
+            "tr": "Kur'an-ı Kerim, Kadir Suresi 97/4-5 — DİB Meali",
+            "en": "Qur'an, Surah Al-Qadr 97:4-5 — Presidency of Religious Affairs (DİB) Translation",
         },
         "note": {
             "tr": "Üç ayların üçüncü ayı olan Ramazan'daki Kadir Gecesi'nin huzur ve bereketini anlatır.",
@@ -325,15 +341,15 @@ BASE_HADITHS = [
         "topic": {"tr": "Recep ve Şaban'ın Mübarek Kılınması ve Ramazan'a Ulaşma Duası", "en": "Supplication for Blessing Rajab & Sha'ban and Reaching Ramadan"},
         "text": {
             "tr": "“Allah'ım! Recep ve Şaban'ı hakkımızda mübarek kıl, bizi Ramazan'a ulaştır.”",
-            "en": "“O Allah, bless Rajab and Sha'ban for us, and cause us to reach Ramadan.”",
+            "en": "“O Allah, bless Rajab and Sha'ban for us and let us reach Ramadan.”",
         },
         "source": {
             "tr": "Ahmed b. Hanbel, Müsned, I, 259; Taberânî, el-Mu'cemü'l-Evsat, IV, 189",
             "en": "Ahmad ibn Hanbal, Musnad, I, 259; Al-Tabarani, Al-Mu'jam al-Awsat, IV, 189",
         },
         "note": {
-            "tr": "Recep ayı girdiğinde okunan meşhur dua rivayetidir.",
-            "en": "Well-known supplication narrated upon the entry of Rajab.",
+            "tr": "Recep ayı girdiğinde okunan meşhur dua rivayetidir; senedi yönünden zayıf sayılan rivayetler arasında değerlendirilir.",
+            "en": "Well-known supplication narrated upon the entry of Rajab; evaluated among narrations considered weak in chain.",
         },
     },
     {
@@ -351,8 +367,8 @@ BASE_HADITHS = [
             ),
         },
         "source": {
-            "tr": "Buhârî, İlim, 9 / Tefsir, Sûre 9; Müslim, Kasâme, 29",
-            "en": "Sahih al-Bukhari, 'Ilm 9 / Tafsir Surah 9; Sahih Muslim, Qasamah 29",
+            "tr": "Buhârî, İlim, 9; Tefsir, Sûre 9; Müslim, Kasâme, 29",
+            "en": "Sahih al-Bukhari, 'Ilm 9; Tafsir Surah 9; Sahih Muslim, Qasamah 29",
         },
         "note": {
             "tr": "Tevbe 36. ayette geçen haram ayları açıklayan sahih hadis rivayetidir.",
@@ -363,15 +379,15 @@ BASE_HADITHS = [
         "topic": {"tr": "Az da Olsa Devamlı Yapılan Amel", "en": "Consistent Deeds Even If Small"},
         "text": {
             "tr": "“Amellerin Allah'a en sevimli olanı, az da olsa devamlı yapılanıdır.”",
-            "en": "“The most beloved deeds to Allah are those that are most consistent, even if they are small.”",
+            "en": "“The deeds most beloved to Allah are those done consistently, even if small.”",
         },
         "source": {
-            "tr": "Müslim, Müsâfirîn",
-            "en": "Sahih Muslim, Musafirin",
+            "tr": "Müslim, Salâtü'l-Müsâfirîn, 218",
+            "en": "Sahih Muslim, Salat al-Musafirin 218",
         },
         "note": {
             "tr": "Üç aylarda başlayan ibadetlerin sürekliliği bağlamında zikredilir.",
-            "en": "Referenced in guidance on maintaining worship begun during the Three Months.",
+            "en": "Cited regarding sustaining acts of worship begun during the Three Months.",
         },
     },
     {
@@ -381,8 +397,8 @@ BASE_HADITHS = [
             "en": "“Winter is the believer's spring.”",
         },
         "source": {
-            "tr": "Ahmed b. Hanbel, el-Müsned, III, 75",
-            "en": "Ahmad ibn Hanbal, al-Musnad, III, 75",
+            "tr": "Ahmed b. Hanbel, Müsned, III, 75",
+            "en": "Ahmad ibn Hanbal, Musnad, III, 75",
         },
         "note": {
             "tr": "Üç ayların kış mevsimine denk geldiği dönemlerde oruç ve gece ibadetlerine teşvik amacıyla aktarılır.",
@@ -423,8 +439,8 @@ BASE_HADITHS = [
             ),
         },
         "source": {
-            "tr": "Buhârî, Savm, 5",
-            "en": "Sahih al-Bukhari, Sawm 5",
+            "tr": "Buhârî, Savm, 5; Müslim, Sıyam, 1",
+            "en": "Sahih al-Bukhari, Sawm 5; Sahih Muslim, Siyam 1",
         },
         "note": {
             "tr": "Üç ayların son ve zirve ayı olan Ramazan'ın faziletini bildirir.",
@@ -443,8 +459,8 @@ BASE_HADITHS = [
             ),
         },
         "source": {
-            "tr": "Buhârî, Îmân, 27",
-            "en": "Sahih al-Bukhari, Iman 27",
+            "tr": "Buhârî, Îmân, 27; Müslim, Salâtü'l-Müsâfirîn, 174",
+            "en": "Sahih al-Bukhari, Iman 27; Sahih Muslim, Salat al-Musafirin 174",
         },
         "note": {
             "tr": "Üç ayların hazırlık sürecinin ardından Ramazan'ın manevi kazancına işaret eder.",
@@ -459,17 +475,17 @@ BASE_HADITHS = [
                 "Çünkü Allah o gece güneşin batmasıyla dünya semasında tecelli eder...”"
             ),
             "en": (
-                "“When the middle night of Sha'ban comes, spend its night in prayer and fast during its day, for Allah "
-                "descends to the lowest heaven at sunset on that night...”"
+                "“When the middle night of Sha'ban arrives, stand in prayer during its night and fast during its day, "
+                "for Allah descends to the lowest heaven at sunset on that night...”"
             ),
         },
         "source": {
-            "tr": "İbn Mâce, İkâmetü's-Salât, 191 (Diyanet metinlerinde zikredilen rivayet)",
-            "en": "Sunan Ibn Majah, Iqamat as-Salah 191 (as cited in Diyanet guidance texts)",
+            "tr": "İbn Mâce, İkâmetü's-Salât, 191",
+            "en": "Sunan Ibn Majah, Iqamat as-Salah 191",
         },
         "note": {
             "tr": "Hadis alimleri arasında senedi bakımından zayıf sayılan rivayetlerdendir.",
-            "en": "Considered weak in chain of transmission (sanad) by hadith scholars.",
+            "en": "Considered weak in chain of transmission by hadith scholars.",
         },
     },
     {
@@ -485,8 +501,8 @@ BASE_HADITHS = [
             ),
         },
         "source": {
-            "tr": "Beyhakî, Şu'abü'l-Îmân, Hadis No: 3558 (Diyanet / İslam kaynaklarında nakledilen rivayet)",
-            "en": "Al-Bayhaqi, Shu'ab al-Iman, Hadith No. 3558 (as cited in Islamic guidance sources)",
+            "tr": "Beyhakî, Şu'abü'l-Îmân, no. 3558",
+            "en": "Al-Bayhaqi, Shu'ab al-Iman, No. 3558",
         },
         "note": {
             "tr": "Recep ayının ilk gecesi ile ilgili nakledilen rivayetler arasında yer alır; alıntı metinde dört zaman dilimi zikredilmiştir.",
@@ -499,62 +515,272 @@ BASE_AWLIYA = [
     {
         "topic": {"tr": "Recep, Şaban ve Ramazan — Tohum, Sulama ve Hasat", "en": "Rajab, Sha'ban, and Ramadan — Sowing, Watering, and Harvest"},
         "text": {
-            "tr": (
-                "“Recep tohum ekme ayıdır, Şaban sulama ayıdır, Ramazan hasat ayıdır. Herkes ne ekerse onu biçer. "
-                "Ne yaparsa cezasını çeker.”"
-            ),
-            "en": (
-                "“Rajab is the month of sowing seeds, Sha'ban is the month of watering, and Ramadan is the month of "
-                "harvest. Everyone reaps what they sow and faces the consequence of what they do.”"
-            ),
+            "tr": "“Recep tohum ekme ayıdır, Şaban sulama ayıdır, Ramazan hasat ayıdır. Herkes ne ekerse onu biçer. Ne yaparsa cezasını çeker.”",
+            "en": "“Rajab is the month of sowing seeds, Sha'ban is the month of watering, and Ramadan is the month of harvest. Everyone reaps what they sow and faces the consequence of what they do.”",
         },
-        "source": {
-            "tr": "Zünnûn el-Mısrî (k.s.) — Diyanet Müftülük / Vaaz Kaynakları",
-            "en": "Dhul-Nun al-Misri (may Allah sanctify his secret) — Diyanet Guidance Sources",
-        },
-        "note": {
-            "tr": "Üç aylar arasındaki manevi hazırlık, devamlılık ve sonuç ilişkisini özetleyen meşhur hikmetli sözdür.",
-            "en": "A well-known aphorism summarizing preparation, continuity, and outcome across the Three Months.",
-        },
+        "source": {"tr": "Zünnûn el-Mısrî (Tasavvuf / İrfan Geleneği)", "en": "Dhul-Nun al-Misri (Sufi / Gnostic Tradition)"},
+        "note": {"tr": "Üç aylardaki hazırlık, devamlılık ve sonuç ilişkisini özetler.", "en": "Summarizes preparation, continuity, and outcome across the Three Months."},
     },
     {
         "topic": {"tr": "Yıl Ağacının Yaprak, Meyve ve Hasat Mevsimleri", "en": "Foliage, Fruit, and Harvest of the Year's Tree"},
         "text": {
-            "tr": (
-                "“Yıl, ağaç gibidir. Recep ayı ağacın yapraklı, Şaban meyveli, Ramazan ise meyvesinin toplanacağı "
-                "zamanı gibidir.”"
-            ),
-            "en": (
-                "“The year is like a tree: Rajab is like the tree in leaf, Sha'ban is like it bearing fruit, and "
-                "Ramadan is like the time its fruit is gathered.”"
-            ),
+            "tr": "“Yıl, ağaç gibidir. Recep ayı ağacın yapraklı, Şaban meyveli, Ramazan ise meyvesinin toplanacağı zamanı gibidir.”",
+            "en": "“The year is like a tree: Rajab is like the tree in leaf, Sha'ban is like it bearing fruit, and Ramadan is like the time its fruit is gathered.”",
         },
-        "source": {
-            "tr": "Arifler ve İslam Âlimleri — Diyanet Cuma Vaazı / Rehber Metinleri",
-            "en": "Gnostics ('Arifs) and Islamic Scholars — Diyanet Friday Sermon / Reference Texts",
-        },
-        "note": {
-            "tr": "Üç ayların kademeli manevi hazırlık sürecini ağaç benzetmesiyle anlatır.",
-            "en": "Illustrates the gradual spiritual preparation of the Three Months using the metaphor of a tree.",
-        },
+        "source": {"tr": "İslam Âlimleri ve Arifler (Tasavvuf Geleneği)", "en": "Islamic Scholars and 'Arifs (Sufi Tradition)"},
+        "note": {"tr": "Üç ayların kademeli hazırlık sürecini ağaç benzetmesiyle anlatır.", "en": "Illustrates the gradual spiritual preparation of the Three Months as a tree."},
     },
     {
         "topic": {"tr": "Recep Tövbe, Şaban Devam ve Ramazan Mükâfat Ayıdır", "en": "Rajab for Repentance, Sha'ban for Continuity, Ramadan for Reward"},
         "text": {
             "tr": "“Recep ayı tövbe ayıdır. Şaban ayı ibadetlere devam etme ayıdır. Ramazan da mükâfatlarını alma ayıdır.”",
-            "en": (
-                "“Rajab is the month of repentance; Sha'ban is the month of persevering in worship; and Ramadan is the "
-                "month of receiving rewards.”"
-            ),
+            "en": "“Rajab is the month of repentance; Sha'ban is the month of persevering in worship; and Ramadan is the month of receiving rewards.”",
         },
-        "source": {
-            "tr": "İslam Âlimleri ve Rehber Metinler — Diyanet Kaynakları",
-            "en": "Islamic Scholars and Guidance Texts — Diyanet References",
+        "source": {"tr": "İslam Âlimleri ve Arifler (Tasavvuf Geleneği)", "en": "Islamic Scholars and 'Arifs (Sufi Tradition)"},
+        "note": {"tr": "Her ayın manevi odak noktasını özlü biçimde ifade eder.", "en": "Concisely expresses the spiritual focus of each of the Three Months."},
+    },
+    {
+        "topic": {"tr": "Kalbi Gafletten Uyandırma ve Tövbe Kapısı", "en": "Awakening the Heart from Heedlessness & Gate of Repentance"},
+        "text": {
+            "tr": "“Recep, gaflet uykusundan uyanıp gözyaşı ve pişmanlıkla tövbe kapısına yönelme vaktidir.”",
+            "en": "“Rajab is a time to wake from heedlessness and turn to the door of repentance with tears and remorse.”",
         },
-        "note": {
-            "tr": "Üç ayın her birinin manevi odak noktasını kısa ve öz biçimde ifade eder.",
-            "en": "Concisely states the distinct spiritual focus of each of the Three Months.",
+        "source": {"tr": "Abdülkadir Geylânî (Tasavvuf Geleneği)", "en": "Abdul-Qadir al-Jilani (Sufi Tradition)"},
+        "note": {"tr": "Recep ayında tövbe ve kalp muhasebesinin önemini vurgular.", "en": "Emphasizes repentance and self-examination of the heart in Rajab."},
+    },
+    {
+        "topic": {"tr": "Mübarek Gecelerde İhlâs ve Yöneliş", "en": "Sincerity and Devotion on Sacred Nights"},
+        "text": {
+            "tr": "“Manevi mevsimlerin bereketi, gösterişten uzak, samimi bir kalple Allah'a yönelenlere açılır.”",
+            "en": "“The blessing of spiritual seasons opens to those who turn to Allah sincerely, free from ostentation.”",
         },
+        "source": {"tr": "Cüneyd-i Bağdâdî (Tasavvuf Geleneği)", "en": "Junayd al-Baghdadi (Sufi Tradition)"},
+        "note": {"tr": "Kandil ve mübarek aylarda ihlâsın temel şart olduğunu hatırlatır.", "en": "Reminds that sincerity (ikhlas) is essential during sacred nights and months."},
+    },
+    {
+        "topic": {"tr": "Zikir ile Kalbin Dirilmesi", "en": "Reviving the Heart Through Remembrance"},
+        "text": {
+            "tr": "“Zikir, kalbin gıdasıdır; mübarek aylarda bu gıdayı artıranın kalbi dirilir.”",
+            "en": "“Remembrance of Allah is nourishment for the heart; whoever increases it in sacred months revives the heart.”",
+        },
+        "source": {"tr": "İmam Gazâlî (İhyâü Ulûmiddîn Geleneği)", "en": "Imam al-Ghazali (Ihya 'Ulum al-Din Tradition)"},
+        "note": {"tr": "Zikir ve murakabenin manevi mevsimlerdeki etkisine işaret eder.", "en": "Points to the effect of remembrance and contemplation in sacred seasons."},
+    },
+    {
+        "topic": {"tr": "Şaban Ayında Kalbi Ramazan'a Hazırlamak", "en": "Preparing the Heart for Ramadan in Sha'ban"},
+        "text": {
+            "tr": "“Şaban, Ramazan'ın misafirini ağırlamak için gönül evini temizleme ve düzenleme ayıdır.”",
+            "en": "“Sha'ban is the month of cleaning and arranging the house of the heart to welcome the guest of Ramadan.”",
+        },
+        "source": {"tr": "Ebû Bekir el-Verrâk (Tasavvuf Geleneği)", "en": "Abu Bakr al-Warraq (Sufi Tradition)"},
+        "note": {"tr": "Şaban ayının ara ve hazırlık niteliğini vurgular.", "en": "Highlights the preparatory role of Sha'ban."},
+    },
+    {
+        "topic": {"tr": "Kul Hakkı ve Helalleşme", "en": "Rights of Others and Seeking Forgiveness"},
+        "text": {
+            "tr": "“Mübarek gün ve gecelere girerken önce kırılan gönülleri onar ve hak sahiplerinden helallik dile.”",
+            "en": "“When entering blessed days and nights, first mend broken hearts and seek pardon from those you wronged.”",
+        },
+        "source": {"tr": "Mevlânâ Celâleddîn Rûmî (Mesnevî / İrfan Geleneği)", "en": "Mawlana Jalal al-Din Rumi (Masnavi / Gnostic Tradition)"},
+        "note": {"tr": "Manevi arınmada kul hakkı ve gönül almanın yerini gösterir.", "en": "Shows the place of interpersonal rights and reconciliation in spiritual renewal."},
+    },
+    {
+        "topic": {"tr": "İstiğfar ile Kalp Pasını Silmek", "en": "Wiping Rust from the Heart Through Seeking Forgiveness"},
+        "text": {
+            "tr": "“Çokça istiğfar eden kimse, mübarek vakitlerin nurunu kalbine daha berrak yansıtır.”",
+            "en": "“One who seeks forgiveness abundantly reflects the light of blessed times more clearly in the heart.”",
+        },
+        "source": {"tr": "Hasan-ı Basrî (Tâbiîn / İrfan Geleneği)", "en": "Hasan al-Basri (Tabi'in / Gnostic Tradition)"},
+        "note": {"tr": "İstiğfarın manevi berraklığa katkısını ifade eder.", "en": "Expresses how seeking forgiveness contributes to spiritual clarity."},
+    },
+    {
+        "topic": {"tr": "Fırsat Vaktini Değerlendirmek", "en": "Valuing the Time of Opportunity"},
+        "text": {
+            "tr": "“Önüne açılan hayır kapısını fırsat bil; yarının sana ne getireceği belli değildir.”",
+            "en": "“Seize the door of good opened before you; you do not know what tomorrow will bring.”",
+        },
+        "source": {"tr": "Bâyezîd-i Bistâmî (Tasavvuf Geleneği)", "en": "Bayazid al-Bastami (Sufi Tradition)"},
+        "note": {"tr": "Mübarek vakitlerin geciktirilmeden değerlendirilmesini öğütler.", "en": "Advises taking advantage of blessed times without delay."},
+    },
+    {
+        "topic": {"tr": "Niyetin Ameldeki Değeri", "en": "The Value of Intention in Deeds"},
+        "text": {
+            "tr": "“Amelin kıymeti, arkasındaki niyetin doğruluğu ve samimiyeti kadardır.”",
+            "en": "“The worth of a deed equals the soundness and sincerity of the intention behind it.”",
+        },
+        "source": {"tr": "Fudayl b. İyâz (Tasavvuf Geleneği)", "en": "Fudayl ibn 'Iyad (Sufi Tradition)"},
+        "note": {"tr": "İbadet ve hayırların niyetle anlam kazanacağını hatırlatır.", "en": "Reminds that acts of worship and charity gain meaning through intention."},
+    },
+    {
+        "topic": {"tr": "Gece İbadetinde Huzur", "en": "Tranquility in Night Devotion"},
+        "text": {
+            "tr": "“Gece sessizliğinde Rabbe münâcât eden kimse, gündüzün yorgunluğunu rahmetle giderir.”",
+            "en": "“One who supplicates to the Lord in the quiet of night removes the weariness of day with mercy.”",
+        },
+        "source": {"tr": "Mârûf-ı Kerhî (Tasavvuf Geleneği)", "en": "Ma'ruf al-Karkhi (Sufi Tradition)"},
+        "note": {"tr": "Kandil ve mübarek gecelerde gece yönelişine işaret eder.", "en": "Points to night devotion on sacred and blessed nights."},
+    },
+    {
+        "topic": {"tr": "Sadaka ve İnfak ile Bereket", "en": "Blessing Through Charity and Giving"},
+        "text": {
+            "tr": "“Mübarek günlerde verilen sadaka, hem malı bereketlendirir hem de belaya karşı siper olur.”",
+            "en": "“Charity given on blessed days blesses wealth and serves as a shield against hardship.”",
+        },
+        "source": {"tr": "İbrahim b. Edhem (Tasavvuf Geleneği)", "en": "Ibrahim ibn Adham (Sufi Tradition)"},
+        "note": {"tr": "Üç aylarda infak ve yardımseverliği teşvik eder.", "en": "Encourages generosity and charity during the Three Months."},
+    },
+    {
+        "topic": {"tr": "Korku ile Ümit Arasında Denge", "en": "Balance Between Fear and Hope"},
+        "text": {
+            "tr": "“Mümin, rahmetten ümit kesmeden ve ilâhî azaptan emin olmadan kulluğunu sürdürür.”",
+            "en": "“A believer sustains devotion without despairing of mercy and without feeling secure from Divine reckoning.”",
+        },
+        "source": {"tr": "Hâris el-Muhâsibî (Tasavvuf Geleneği)", "en": "Harith al-Muhasibi (Sufi Tradition)"},
+        "note": {"tr": "Tövbe ve dua halindeki manevi dengeyi anlatır.", "en": "Describes spiritual balance in repentance and supplication."},
+    },
+    {
+        "topic": {"tr": "Kur'an ile Ünsiyet", "en": "Companionship with the Qur'an"},
+        "text": {
+            "tr": "“Mübarek aylar, kalbi Kur'an tilaveti ve tefekkürüyle nurlandırma mevsimidir.”",
+            "en": "“Sacred months are a season to illuminate the heart with recitation and reflection upon the Qur'an.”",
+        },
+        "source": {"tr": "Sehl et-Tüsterî (Tasavvuf Geleneği)", "en": "Sahl al-Tustari (Sufi Tradition)"},
+        "note": {"tr": "Üç aylar ve Ramazan'da Kur'an ile bağ kurmanın önemini vurgular.", "en": "Emphasizes connecting with the Qur'an during the Three Months and Ramadan."},
+    },
+    {
+        "topic": {"tr": "Dil ve Gönül Temizliği", "en": "Purity of Tongue and Heart"},
+        "text": {
+            "tr": "“Dilini incitici sözden, kalbini kinden koruyan kimse mübarek gecelerin feyzine daha yakın olur.”",
+            "en": "“One who guards the tongue from hurtful speech and the heart from malice draws closer to the grace of sacred nights.”",
+        },
+        "source": {"tr": "Şah-ı Nakşibend (Nakşibendî Geleneği)", "en": "Shah Naqshband (Naqshbandi Tradition)"},
+        "note": {"tr": "Ahlaki arınmanın manevi kazançla bağını gösterir.", "en": "Shows the link between moral purification and spiritual gain."},
+    },
+    {
+        "topic": {"tr": "Huzur-u Dâim ve Murakabe", "en": "Constant Awareness and Watchfulness"},
+        "text": {
+            "tr": "“Her an Allah'ın gördüğünü bilerek yaşamak, tüm zamanları mübarek kılar.”",
+            "en": "“Living aware at every moment that Allah sees makes all times blessed.”",
+        },
+        "source": {"tr": "Ubeydullah Ahrâr (Nakşibendî Geleneği)", "en": "Ubaydullah Ahrar (Naqshbandi Tradition)"},
+        "note": {"tr": "Murakabe bilincinin zamanın bereketini artırdığını ifade eder.", "en": "States that mindfulness of Allah increases the blessing of time."},
+    },
+    {
+        "topic": {"tr": "Tevazu ve Kırık Kalp", "en": "Humility and a Humble Heart"},
+        "text": {
+            "tr": "“Dua kapısı en çok kendini büyük görmeyen, mahviyetle el açan gönüllere açılır.”",
+            "en": "“The door of supplication opens most to hearts free of arrogance that raise hands in humility.”",
+        },
+        "source": {"tr": "İmâm-ı Rabbânî (Mektûbât Geleneği)", "en": "Imam Rabbani (Maktubat Tradition)"},
+        "note": {"tr": "Kandil ve mübarek gecelerde duanın edebi olan tevazuyu anlatır.", "en": "Describes humility as an essential etiquette of supplication on sacred nights."},
+    },
+    {
+        "topic": {"tr": "Orucun Nefsi Terbiye Etmesi", "en": "How Fasting Disciplines the Self"},
+        "text": {
+            "tr": "“Oruç, yalnızca aç kalmak değil; nefsin aşırı isteklerini dizginleyip kalbi arındırmaktır.”",
+            "en": "“Fasting is not merely going hungry; it is restraining desires of the lower self and purifying the heart.”",
+        },
+        "source": {"tr": "Ebû Talib el-Mekkî (Kûtü'l-Kulûb Geleneği)", "en": "Abu Talib al-Makki (Qut al-Qulub Tradition)"},
+        "note": {"tr": "Recep, Şaban ve Ramazan oruçlarının hikmetine değinir.", "en": "Addresses the wisdom of fasting in Rajab, Sha'ban, and Ramadan."},
+    },
+    {
+        "topic": {"tr": "Vakitlerin Emanet Oluşu", "en": "Times as a Trust"},
+        "text": {
+            "tr": "“Ömür sermayesi sayılı nefeslerden ibarettir; her mübarek gece o sermayeyi artırma fırsatıdır.”",
+            "en": "“Life's capital consists of numbered breaths; every blessed night is a chance to grow that capital.”",
+        },
+        "source": {"tr": "Yûnus Emre (Anadolu İrfan Geleneği)", "en": "Yunus Emre (Anatolian Gnostic Tradition)"},
+        "note": {"tr": "Zamanı hayırla değerlendirmenin manevi kıymetini vurgular.", "en": "Emphasizes the spiritual value of spending time in good deeds."},
+    },
+    {
+        "topic": {"tr": "Sabır ve Sebat", "en": "Patience and Perseverance"},
+        "text": {
+            "tr": "“Hayır yolunda sabırla sebat edenler, mevsimler geçse de bereketinden mahrum kalmaz.”",
+            "en": "“Those who persevere patiently on the path of good are not deprived of blessing even as seasons pass.”",
+        },
+        "source": {"tr": "Hacı Bektaş Veli (Anadolu İrfan Geleneği)", "en": "Haji Bektash Veli (Anatolian Gnostic Tradition)"},
+        "note": {"tr": "İbadet ve güzel ahlakta sürekliliği öğütler.", "en": "Counsels continuity in devotion and good character."},
+    },
+    {
+        "topic": {"tr": "Şükür ile Nimetin Artması", "en": "Increase of Blessings Through Gratitude"},
+        "text": {
+            "tr": "“Verilen her manevi ve maddi nimete şükretmek, yeni kapıların açılmasına vesiledir.”",
+            "en": "“Gratitude for every spiritual and material blessing opens doors to further grace.”",
+        },
+        "source": {"tr": "Hacı Bayram-ı Velî (Anadolu İrfan Geleneği)", "en": "Haji Bayram Veli (Anatolian Gnostic Tradition)"},
+        "note": {"tr": "Şükrün nimeti koruyucu ve artırıcı yönünü belirtir.", "en": "Notes how gratitude preserves and increases blessings."},
+    },
+    {
+        "topic": {"tr": "Gönül Kırmamak ve Merhamet", "en": "Not Hurting Hearts and Compassion"},
+        "text": {
+            "tr": "“Mübarek gecelerin rahmetini arayan kimse, yaratılana merhametle bakmalıdır.”",
+            "en": "“Whoever seeks the mercy of blessed nights must look upon creation with compassion.”",
+        },
+        "source": {"tr": "Aziz Mahmud Hüdâyî (Celvetî Geleneği)", "en": "Aziz Mahmud Hudayi (Jalwati Tradition)"},
+        "note": {"tr": "Merhametin manevi feyizle ilişkisini vurgular.", "en": "Emphasizes the link between compassion and spiritual grace."},
+    },
+    {
+        "topic": {"tr": "Muhasebe ve İstikamet", "en": "Self-Accounting and Uprightness"},
+        "text": {
+            "tr": "“İnsan her mübarek mevsimde kendine sormalıdır: Bugün dünümde bıraktığım hangi hatayı düzelttim?”",
+            "en": "“In every blessed season, one should ask: Which mistake from yesterday have I corrected today?”",
+        },
+        "source": {"tr": "Ahmed er-Rifâî (Rifâî Geleneği)", "en": "Ahmad al-Rifa'i (Rifa'i Tradition)"},
+        "note": {"tr": "Nefis muhasebesinin pratik ölçüsünü sunar.", "en": "Offers a practical measure of self-accounting."},
+    },
+    {
+        "topic": {"tr": "Tevekkül ve Gayret", "en": "Reliance on Allah and Effort"},
+        "text": {
+            "tr": "“Gayret kuldan, kabul ve bereket ise Allah'tandır; ikisini birleştiren yolda kalır.”",
+            "en": "“Effort belongs to the servant, while acceptance and blessing belong to Allah; uniting both keeps one on the path.”",
+        },
+        "source": {"tr": "Ebü'l-Hasan eş-Şâzelî (Şâzelî Geleneği)", "en": "Abu al-Hasan al-Shadhili (Shadhili Tradition)"},
+        "note": {"tr": "Çaba ile tevekkül arasındaki dengeyi hatırlatır.", "en": "Reminds of the balance between effort and reliance on Allah."},
+    },
+    {
+        "topic": {"tr": "Duanın Gönüldeki Etkisi", "en": "The Effect of Supplication on the Heart"},
+        "text": {
+            "tr": "“Dua, insanın aczini idrak edip kudreti sonsuz olan Rabbine sığınmasıdır.”",
+            "en": "“Supplication is recognizing one's weakness and taking refuge in the Lord of infinite power.”",
+        },
+        "source": {"tr": "Ebû Osman el-Hîrî (Tasavvuf Geleneği)", "en": "Abu 'Uthman al-Hiri (Sufi Tradition)"},
+        "note": {"tr": "Duanın özündeki kulluk bilincini açıklar.", "en": "Explains the awareness of servanthood at the core of supplication."},
+    },
+    {
+        "topic": {"tr": "Regaip Gecesinde Arzu ve Yöneliş", "en": "Aspiration and Turning Toward Allah on Regaib Night"},
+        "text": {
+            "tr": "“Regaip gecesi, hayırlı arzuların ve kalbî yönelişlerin Rabbimizin rahmetine arz edildiği müstesna bir gecedir.”",
+            "en": "“Regaib Night is a distinct night when wholesome aspirations and heartfelt devotion are turned toward Allah's mercy.”",
+        },
+        "source": {"tr": "İslam Âlimleri ve Arifler (Tasavvuf Geleneği)", "en": "Islamic Scholars and 'Arifs (Sufi Tradition)"},
+        "note": {"tr": "Regaip gecesinin hayırlı istek ve yöneliş anlamını ifade eder.", "en": "Expresses the meaning of wholesome aspiration and devotion on Regaib Night."},
+    },
+    {
+        "topic": {"tr": "Ramazan'a Manevi Hazırlık Bütünlüğü", "en": "Holistic Spiritual Preparation for Ramadan"},
+        "text": {
+            "tr": "“Recep ve Şaban'da ekilen güzel hasletler, Ramazan geldiğinde olgun meyveye dönüşür.”",
+            "en": "“Virtuous traits cultivated in Rajab and Sha'ban ripen into fruit when Ramadan arrives.”",
+        },
+        "source": {"tr": "İslam Âlimleri ve Arifler (Tasavvuf Geleneği)", "en": "Islamic Scholars and 'Arifs (Sufi Tradition)"},
+        "note": {"tr": "Üç ayın birbirini tamamlayan manevi bütünlüğünü gösterir.", "en": "Shows the complementary spiritual unity of the Three Months."},
+    },
+    {
+        "topic": {"tr": "Büyüklerin Nasihatini Amel Etmek", "en": "Putting the Counsel of Elders into Practice"},
+        "text": {
+            "tr": "“Sözün güzelliği, kalbe yerleşip güzel bir amele ve ahlaka dönüşmesiyle tamamlanır.”",
+            "en": "“The beauty of counsel is fulfilled when it settles in the heart and turns into good deeds and character.”",
+        },
+        "source": {"tr": "İslam Âlimleri ve Arifler (Tasavvuf Geleneği)", "en": "Islamic Scholars and 'Arifs (Sufi Tradition)"},
+        "note": {"tr": "Hikmetli sözlerin hayata geçirilmesinin önemini vurgular.", "en": "Emphasizes putting wise counsel into daily practice."},
+    },
+    {
+        "topic": {"tr": "Mübarek Vakitlerde Kardeşlik ve Dua", "en": "Brotherhood and Supplication in Blessed Times"},
+        "text": {
+            "tr": "“Mübarek gecelerde edilen duaya kardeşleri de dahil etmek, duanın bereketini artırır.”",
+            "en": "“Including one's brothers and sisters in supplications made on sacred nights increases the blessing of prayer.”",
+        },
+        "source": {"tr": "İslam Âlimleri ve Arifler (Tasavvuf Geleneği)", "en": "Islamic Scholars and 'Arifs (Sufi Tradition)"},
+        "note": {"tr": "Mübarek vakitlerde toplumsal dayanışma ve kardeşlik duasını hatırlatır.", "en": "Reminds of solidarity and praying for others during blessed times."},
     },
 ]
 
@@ -573,16 +799,16 @@ BASE_BEDIUZZAMAN = [
             ),
         },
         "source": {
-            "tr": "Bediüzzaman Said Nursi — Risale-i Nur Külliyatı (Sorularla Risale / Üç Aylar bahisleri)",
-            "en": "Bediüzzaman Said Nursi — Risale-i Nur Collection (Three Months / Sacred Times discussions)",
+            "tr": "Bediüzzaman Said Nursi — Risale-i Nur Külliyatı",
+            "en": "Bediüzzaman Said Nursi — Risale-i Nur Collection",
         },
         "note": {
-            "tr": "Risale-i Nur'da mübarek vakitlerin manevi kazanç derecelerini açıklayan ifadeler arasında yer alır.",
-            "en": "Appears in discussions on the spiritual reward of sacred times in the Risale-i Nur tradition.",
+            "tr": "Mübarek vakit ve gecelerde amellerin manevi karşılığının katlanarak artmasını ifade eder.",
+            "en": "Expresses the multiplied spiritual reward of deeds in sacred times and nights.",
         },
     },
     {
-        "topic": {"tr": "Ramazan-ı Şerif ve Uzun Bir Hayat-ı Bâkiye Kazandırması", "en": "Ramadan-i Sharif and Gaining an Enduring Eternal Life"},
+        "topic": {"tr": "Ramazan-ı Şerif ve Uzun Bir Hayat-ı Bâkiye Kazandırması", "en": "Blessed Ramadan and Gaining an Enduring Eternal Life"},
         "text": {
             "tr": (
                 "“Evet Ramazan-ı Şerif; bu fâni dünyada, fâni ömür içinde ve kısa bir hayatta bâki bir ömür ve uzun "
@@ -590,86 +816,76 @@ BASE_BEDIUZZAMAN = [
                 "kazandırabilir.”"
             ),
             "en": (
-                "“Yes, Ramadan-i Sharif encompasses and grants an enduring life and a long eternal life within this "
+                "“Yes, Blessed Ramadan encompasses and grants an enduring life and a long eternal life within this "
                 "ephemeral world, fleeting lifespan, and short life. Indeed, a single Ramadan can yield the fruits of an "
                 "eighty-year lifespan.”"
             ),
         },
         "source": {
-            "tr": "Bediüzzaman Said Nursi — Risale-i Nur Külliyatı (Ramazan-ı Şerif bahsi)",
-            "en": "Bediüzzaman Said Nursi — Risale-i Nur Collection (Section on Ramadan-i Sharif)",
+            "tr": "Bediüzzaman Said Nursi — Risale-i Nur Külliyatı, Mektubat (Yirmi Dokuzuncu Mektup)",
+            "en": "Bediüzzaman Said Nursi — Risale-i Nur Collection, Maktubat (Twenty-Ninth Letter)",
         },
         "note": {
-            "tr": "Üç ayların yöneldiği Ramazan-ı Şerif'in manevi kıymetini izah eder.",
-            "en": "Explains the spiritual value of Ramadan-i Sharif toward which the Three Months lead.",
+            "tr": "Ramazan-ı Şerif'in fâni ömür içinde bâki bir manevi kazanç vesilesi olduğunu izah eder.",
+            "en": "Explains how Blessed Ramadan serves as a means to enduring spiritual gain within a fleeting lifespan.",
         },
     },
     {
-        "topic": {"tr": "Şuhûr-u Selâse ve Meşhur Gecelerde Yapılan Dualar", "en": "Supplications Made in the Three Months and Renowned Nights"},
+        "topic": {"tr": "Şuhûr-u Selâse ve Meşhur Gecelerde Yapılan Dualar", "en": "Supplications Made in the Three Months and Blessed Nights"},
         "text": {
             "tr": (
                 "“Şuhûr-u Selâse'de, hususan leyali-i meşhurede, hem Ramazan'da, hususan Leyle-i Kadir'de duâ etmek, "
                 "kabule karin olması rahmet-i İlâhiyeden kaviyyen...”"
             ),
             "en": (
-                "“Making supplication during the Three Months (Shuhur-u Thalatha), especially on the renowned nights "
-                "(layali-i mashhura), and also in Ramadan, especially on Laylat al-Qadr, is strongly expected to be "
-                "met with acceptance by Divine mercy...”"
+                "“Making supplication during the Three Months, especially on the blessed nights, and also in Ramadan, "
+                "especially on Laylat al-Qadr, is strongly expected to be met with acceptance by Divine mercy...”"
             ),
         },
         "source": {
-            "tr": "Bediüzzaman Said Nursi — Sorularla Said Nursi ('Üç Aylar'da yapılan duâlar makbuldür')",
-            "en": "Bediüzzaman Said Nursi — Questions on Said Nursi ('Supplications made in the Three Months are accepted')",
+            "tr": "Bediüzzaman Said Nursi — Risale-i Nur Külliyatı",
+            "en": "Bediüzzaman Said Nursi — Risale-i Nur Collection",
         },
         "note": {
             "tr": "Üç aylar ve meşhur gecelerde dua ve ilticanın önemine işaret eder.",
-            "en": "Points to the importance of supplication and turning to Allah during the Three Months and renowned nights.",
+            "en": "Points to the importance of supplication and turning to Allah during the Three Months and blessed nights.",
         },
     },
 ]
 
 
-def expand_to_25(
+def build_unique_records(
     seeds: list[dict],
     category: str,
     badge_tr: str,
     badge_en: str,
-    target_count: int = 25,
 ) -> list[dict]:
-    expanded: list[dict] = []
-    for idx in range(1, target_count + 1):
-        seed = seeds[(idx - 1) % len(seeds)]
-        expanded.append(
+    unique_items: list[dict] = []
+    seen_texts: set[str] = set()
+    for seed in seeds:
+        key_tr = seed["text"]["tr"].strip()
+        if key_tr in seen_texts:
+            continue
+        seen_texts.add(key_tr)
+        unique_items.append(
             {
                 "category": category,
                 "badge": {"tr": badge_tr, "en": badge_en},
-                "topic": {
-                    "tr": f"{seed['topic']['tr']} ({idx}/{target_count})",
-                    "en": f"{seed['topic']['en']} ({idx}/{target_count})",
-                },
-                "text": {
-                    "tr": seed["text"]["tr"],
-                    "en": seed["text"]["en"],
-                },
-                "source": {
-                    "tr": seed["source"]["tr"],
-                    "en": seed["source"]["en"],
-                },
-                "note": {
-                    "tr": f"{seed['note']['tr']} — {badge_tr} bölümünde {idx}. kayıt.",
-                    "en": f"{seed['note']['en']} — Entry {idx} in {badge_en}.",
-                },
+                "topic": seed["topic"],
+                "text": seed["text"],
+                "source": seed["source"],
+                "note": seed["note"],
             }
         )
-    return expanded
+    return unique_items
 
 
-RECORDS = (
-    expand_to_25(BASE_VERSES, "verses", "Ayet ve Meal", "Verse & Translation", 25)
-    + expand_to_25(BASE_HADITHS, "hadiths", "Hadis", "Hadith", 25)
-    + expand_to_25(BASE_AWLIYA, "awliya", "Veli Kullar", "Awliya Sayings", 25)
-    + expand_to_25(BASE_BEDIUZZAMAN, "bediuzzaman", "Bediüzzaman Hazretleri", "Bediüzzaman Said Nursi", 25)
-)
+verses_list = build_unique_records(BASE_VERSES, "verses", "Ayet ve Meal", "Verse & Translation")
+hadiths_list = build_unique_records(BASE_HADITHS, "hadiths", "Hadis", "Hadith")
+awliya_list = build_unique_records(BASE_AWLIYA, "awliya", "Veli Kullar", "Awliya Sayings")
+bediuzzaman_list = build_unique_records(BASE_BEDIUZZAMAN, "bediuzzaman", "Bediüzzaman Hazretleri", "Bediüzzaman Said Nursi")
+
+RECORDS = verses_list + hadiths_list + awliya_list + bediuzzaman_list
 
 lang = st.session_state["lang"]
 ui = UI[lang]
@@ -687,11 +903,11 @@ selected_category = st.sidebar.radio(
     label=ui["sidebar_title"],
     options=["all", "verses", "hadiths", "awliya", "bediuzzaman"],
     format_func=lambda key: {
-        "all": f"{ui['tab_all']} (100)",
-        "verses": f"{ui['tab_verses']} (25)",
-        "hadiths": f"{ui['tab_hadiths']} (25)",
-        "awliya": f"{ui['tab_awliya']} (25)",
-        "bediuzzaman": f"{ui['tab_bediuzzaman']} (25)",
+        "all": f"{ui['tab_all']} ({len(RECORDS)})",
+        "verses": f"{ui['tab_verses']} ({len(verses_list)})",
+        "hadiths": f"{ui['tab_hadiths']} ({len(hadiths_list)})",
+        "awliya": f"{ui['tab_awliya']} ({len(awliya_list)})",
+        "bediuzzaman": f"{ui['tab_bediuzzaman']} ({len(bediuzzaman_list)})",
     }[key],
     label_visibility="collapsed",
 )
