@@ -115,6 +115,75 @@ st.set_page_config(
 )
 
 
+def apply_anti_copy_protection() -> None:
+    st.markdown(
+        """
+        <style>
+        body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stSidebar"], .block-container, p, span, div, h1, h2, h3, h4, h5, h6, label {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+            -webkit-touch-callout: none !important;
+        }
+        input, textarea {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
+        img, svg {
+            -webkit-user-drag: none !important;
+            user-drag: none !important;
+            pointer-events: none;
+        }
+        @media print {
+            body, .stApp {
+                display: none !important;
+            }
+        }
+        </style>
+        <script>
+        (function() {
+            const blockEvent = (e) => {
+                const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+                if (e.type === "selectstart" && (tag === "input" || tag === "textarea")) {
+                    return;
+                }
+                e.preventDefault();
+                e.stopPropagation();
+                return false;
+            };
+
+            ["contextmenu", "copy", "cut", "selectstart", "dragstart"].forEach((evt) => {
+                document.addEventListener(evt, blockEvent, true);
+                window.addEventListener(evt, blockEvent, true);
+            });
+
+            document.addEventListener("keydown", function(e) {
+                const key = (e.key || "").toLowerCase();
+                const isCtrlOrMeta = e.ctrlKey || e.metaKey;
+                if (
+                    key === "f12" ||
+                    (isCtrlOrMeta && ["c", "x", "u", "s", "a", "p"].includes(key)) ||
+                    (isCtrlOrMeta && e.shiftKey && ["i", "j", "c"].includes(key))
+                ) {
+                    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+                    if (isCtrlOrMeta && key === "a" && (tag === "input" || tag === "textarea")) {
+                        return;
+                    }
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return false;
+                }
+            }, true);
+        })();
+        </script>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 def render_opening_marquee(items: list[str]) -> None:
     escaped = " &nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp; ".join(html.escape(x) for x in items)
     st.markdown(
@@ -198,8 +267,6 @@ def render_legal_notice(title: str, items: list[str]) -> None:
         """,
         unsafe_allow_html=True,
     )
-
-
 BASE_VERSES = [
     {
         "topic": {"tr": "Haram Aylar ve Nefse Zulmetmeme", "en": "Sacred Months & Not Wronging Oneself"},
@@ -852,8 +919,6 @@ BASE_BEDIUZZAMAN = [
         },
     },
 ]
-
-
 def build_unique_records(
     seeds: list[dict],
     category: str,
@@ -886,6 +951,8 @@ awliya_list = build_unique_records(BASE_AWLIYA, "awliya", "Veli Kullar", "Awliya
 bediuzzaman_list = build_unique_records(BASE_BEDIUZZAMAN, "bediuzzaman", "Bediüzzaman Hazretleri", "Bediüzzaman Said Nursi")
 
 RECORDS = verses_list + hadiths_list + awliya_list + bediuzzaman_list
+
+apply_anti_copy_protection()
 
 lang = st.session_state["lang"]
 ui = UI[lang]
